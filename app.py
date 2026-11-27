@@ -514,3 +514,31 @@ elif page == "عن المشروع":
     st.markdown("---")
 
     st.caption("PlantCare AI | Smart Plant Monitoring")
+st.markdown("---")
+st.header("🌱 قراءات المستشعرات الحقيقية")
+
+read_key = st.text_input(
+    "Read API Key", type="password"
+)
+
+if st.button("تحديث قراءات المستشعرات"):
+    try:
+        response = requests.get(
+            "https://api.thingspeak.com/channels/3600225/feeds/last.json",
+            params={"api_key": read_key},
+            timeout=10
+        )
+        response.raise_for_status()
+        data = response.json()
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric("درجة الحرارة", f"{data['field1']} °C")
+        col2.metric("رطوبة الجو", f"{data['field2']} %")
+        col3.metric("رطوبة التربة (قراءة خام)", data["field3"])
+
+        st.success("تم استقبال بيانات المستشعرات بنجاح")
+        st.caption(data["created_at"])
+
+    except Exception:
+        st.error("تعذر استقبال البيانات")
