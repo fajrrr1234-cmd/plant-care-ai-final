@@ -536,7 +536,7 @@ if st.button("تحديث قراءات المستشعرات"):
         col1.metric("درجة الحرارة", f"{data['field1']} °C")
         col2.metric("رطوبة الجو", f"{data['field2']} %")
         col3.metric("رطوبة التربة (قراءة خام)", data["field3"])
-
+        st.metric("شدة الإضاءة (لوكس)", data.get("field4") or "بانتظار القراءة")
         st.success("تم استقبال بيانات المستشعرات بنجاح")
         st.caption(data["created_at"])
 
